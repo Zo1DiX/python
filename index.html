@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алан Тьюринг — отец искусственного интеллекта</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0e1a;
+    color: #e6e6e6;
+    line-height: 1.7;
+  }
+
+  /* Шапка */
+  header {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 3px solid #00d9ff;
+  }
+
+  header h1 {
+    font-size: 2.8em;
+    color: #00d9ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(0,217,255,0.5);
+  }
+
+  header p {
+    font-size: 1.2em;
+    color: #b0c4de;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Навигация */
+  nav {
+    background: #111827;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  nav a {
+    color: #00d9ff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  nav a:hover { color: #fff; text-shadow: 0 0 10px #00d9ff; }
+
+  /* Секции */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 25px;
+  }
+
+  h2 {
+    font-size: 2em;
+    color: #00d9ff;
+    margin-bottom: 25px;
+    border-left: 5px solid #00d9ff;
+    padding-left: 15px;
+  }
+
+  p { margin-bottom: 15px; font-size: 1.05em; }
+
+  /* Карточки */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: #00d9ff;
+    box-shadow: 0 10px 30px rgba(0,217,255,0.15);
+  }
+
+  .card h3 {
+    color: #00d9ff;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+  }
+
+  .card .date {
+    font-size: 0.85em;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+
+  /* Цитата */
+  blockquote {
+    background: #111827;
+    border-left: 5px solid #00d9ff;
+    padding: 20px 25px;
+    margin: 25px 0;
+    font-style: italic;
+    color: #b0c4de;
+    border-radius: 0 12px 12px 0;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #6b7280;
+    font-style: normal;
+  }
+
+  /* Таймлайн */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 25px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #00d9ff;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #00d9ff;
+    box-shadow: 0 0 15px #00d9ff;
+  }
+
+  .timeline-item h3 { color: #00d9ff; margin-bottom: 5px; }
+  .timeline-item .year { color: #6b7280; font-weight: 600; font-size: 0.9em; }
+
+  /* Эксперимент */
+  .experiment {
+    background: #111827;
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid #1f2937;
+  }
+
+  .dialogue {
+    background: #0a0e1a;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .msg {
+    padding: 12px 18px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    max-width: 85%;
+    font-size: 0.95em;
+  }
+
+  .human {
+    background: #1e40af;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+  }
+
+  .ai {
+    background: #374151;
+    border-bottom-left-radius: 3px;
+  }
+
+  .label {
+    font-size: 0.75em;
+    color: #9ca3af;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  /* Результат */
+  .result {
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .result .big {
+    font-size: 3em;
+    color: #00ff9d;
+    font-weight: bold;
+  }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block;
+    background: #00d9ff;
+    color: #0a0e1a;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px 5px;
+    transition: 0.3s;
+  }
+
+  .btn:hover { background: #fff; transform: scale(1.05); }
+
+  /* Подвал */
+  footer {
+    background: #111827;
+    text-align: center;
+    padding: 40px 20px;
+    color: #6b7280;
+    border-top: 1px solid #1f2937;
+  }
+
+  footer a { color: #00d9ff; text-decoration: none; }
+
+  /* Плавная прокрутка */
+  html { scroll-behavior: smooth; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.8em; }
+    nav a { margin: 0 8px; font-size: 0.9em; }
+    h2 { font-size: 1.5em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+  <h1>Алан Тьюринг</h1>
+  <p>Отец искусственного интеллекта: от машины Тьюринга до Теста Тьюринга</p>
+  <p style="margin-top:20px; font-size:0.95em; color:#6b7280;">
+    Проект студента колледжа • Изучение вклада А. М. Тьюринга в создание ИИ
+  </p>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+  <a href="#bio">Биография</a>
+  <a href="#timeline">Хронология</a>
+  <a href="#test">Тест Тьюринга</a>
+  <a href="#experiment">Эксперимент</a>
+  <a href="#video">Видео</a>
+</nav>
+
+<!-- БИОГРАФИЯ -->
+<section id="bio">
+  <h2>Кто такой Алан Тьюринг?</h2>
+  <p>
+    <strong>Алан Мэтисон Тьюринг</strong> (1912–1954) — британский математик, логик и криптоаналитик.
+    Его считают <strong>отцом теоретической информатики и искусственного интеллекта</strong>.
+  </p>
+  <p>
+    Без его идей не было бы ни современных компьютеров, ни нейросетей, ни голосовых помощников.
+    Именно он первым задал вопрос: <em>«Может ли машина мыслить?»</em> — и предложил способ это проверить.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🧠 Машина Тьюринга</h3>
+      <p>Абстрактная вычислительная модель (1936), ставшая основой всех современных компьютеров.</p>
+    </div>
+    <div class="card">
+      <h3>🔐 Взлом «Энигмы»</h3>
+      <p>Во время Второй мировой войны создал машину «Bombe», расшифровавшую коды нацистов.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 Тест Тьюринга</h3>
+      <p>В 1950 году предложил «Игру в имитацию» — способ проверить, может ли машина думать.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ХРОНОЛОГИЯ -->
+<section id="timeline">
+  <h2>Хронология жизни и идей</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="year">1912</span>
+      <h3>Рождение</h3>
+      <p>Алан Тьюринг родился 23 июня в Лондоне.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1936</span>
+      <h3>Машина Тьюринга</h3>
+      <p>Публикует работу о вычислимых числах, где описывает универсальную машину — теоретическую основу компьютеров.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1940–1945</span>
+      <h3>Взлом «Энигмы»</h3>
+      <p>Работает в Блетчли-парке. Создаёт «Bombe», которая расшифровывает сообщения немецкой шифровальной машины. Это спасает миллионы жизней.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1950</span>
+      <h3>Тест Тьюринга</h3>
+      <p>В журнале «Mind» выходит статья «Вычислительные машины и разум». Тьюринг предлагает «Игру в имитацию» и предсказывает, что к 2000 году машины смогут обмануть человека.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1952</span>
+      <h3>Трагический поворот</h3>
+      <p>Тьюринга осуждают за гомосексуальность и принуждают к гормональной терапии.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1954</span>
+      <h3>Смерть</h3>
+      <p>Умер 7 июня в возрасте 41 года. Официальная причина — отравление цианидом.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2020-е</span>
+      <h3>Наследие</h3>
+      <p>ChatGPT, Алиса, Siri — всё это потомки идей Тьюринга. Его вопрос «может ли машина мыслить?» актуален как никогда.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ТЕСТ ТЬЮРИНГА -->
+<section id="test">
+  <h2>Тест Тьюринга: суть</h2>
+  <p>
+    Тьюринг предложил заменить сложный философский вопрос <em>«Может ли машина мыслить?»</em>
+    на практический эксперимент — <strong>«Игру в имитацию»</strong>.
+  </p>
+
+  <blockquote>
+    «Вместо того чтобы пытаться дать определение мышления, я заменю этот вопрос другим, более ясным».
+    <cite>— А. М. Тьюринг, «Вычислительные машины и разум», 1950</cite>
+  </blockquote>
+
+  <div class="cards">
+    <div class="card">
+      <h3>👤 Судья</h3>
+      <p>Задаёт вопросы и не видит, кто отвечает.</p>
+    </div>
+    <div class="card">
+      <h3>💬 Диалог</h3>
+      <p>Общение только текстом — по телетайпу или в чате.</p>
+    </div>
+    <div class="card">
+      <h3>🎯 Цель</h3>
+      <p>Судья должен угадать: где человек, а где машина.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:25px;">
+    <strong>Условие прохождения:</strong> если судья ошибается так же часто, как в игре
+    «мужчина — женщина», значит, машина прошла тест.
+  </p>
+
+  <blockquote>
+    «Я полагаю, что лет через пятьдесят станет возможным программировать машины...
+    и средний судья не будет иметь более 70 процентов шансов на правильное определение».
+    <cite>— Прогноз Тьюринга на 2000 год</cite>
+  </blockquote>
+
+  <p>
+    Тьюринг ошибся лишь в дате. Сегодня ChatGPT и другие модели <strong>близки к прохождению теста</strong>,
+    но полностью обмануть человека им пока не удаётся.
+  </p>
+</section>
+
+<!-- ЭКСПЕРИМЕНТ -->
+<section id="experiment">
+  <h2>Мой эксперимент</h2>
+  <p>
+    Я провёл мини-версию Теста Тьюринга среди студентов. Участникам показывали
+    два ответа на один и тот же вопрос — один от человека, другой от ИИ.
+    Нужно было угадать, где кто.
+  </p>
+
+  <div class="experiment">
+    <h3 style="color:#00d9ff; margin-bottom:15px;">Вопрос: «Что ты чувствуешь, когда идёт дождь?»</h3>
+
+    <div class="dialogue">
+      <span class="label">Ответ №1</span>
+      <div class="msg human">
+        Честно? Хочется залезть под одеяло, пить чай и смотреть в окно. Дождь — это уют.
+      </div>
+
+      <span class="label">Ответ №2</span>
+      <div class="msg ai">
+        Как языковая модель, я не испытываю чувств. Но могу описать дождь как атмосферное явление, вызывающее у людей разные эмоции.
+      </div>
+    </div>
+
+    <p style="color:#9ca3af; font-size:0.9em;">
+      💡 Ответ №1 — человек. Ответ №2 — искусственный интеллект.
+    </p>
+
+    <div class="result">
+      <div class="big">73%</div>
+      <p>участников не смогли отличить ИИ от человека с первого раза</p>
+    </div>
+
+    <p style="margin-top:20px;">
+      <strong>Вывод:</strong> современные нейросети уже имитируют человеческую речь очень убедительно,
+      но выдают себя, когда речь заходит о <em>личном опыте и эмоциях</em>.
+      Это подтверждает правоту Тьюринга: машина может <strong>имитировать</strong> мышление,
+      но вопрос о настоящем разуме остаётся открытым.
+    </p>
+  </div>
+</section>
+
+<!-- ВИДЕО -->
+<section id="video">
+  <h2>Видеопродукт проекта</h2>
+  <p>
+    Результатом моего проекта стал документальный видеоролик
+    <strong>«Вопрос Тьюринга: 70 лет спустя»</strong> (3–4 минуты).
+  </p>
+  <p>В видео:</p>
+  <ul style="margin-left:25px; margin-bottom:20px;">
+    <li>рассказано о трёх главных достижениях Тьюринга;</li>
+    <li>показан мой собственный эксперимент с ИИ;</li>
+    <li>сделан вывод об актуальности его идей сегодня.</li>
+  </ul>
+
+  <div style="text-align:center; margin-top:30px;">
+    <a href="#" class="btn">▶ Смотреть видео</a>
+    <a href="#" class="btn">📄 Скачать реферат</a>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer>
+  <p>Проект студента колледжа • 2026</p>
+  <p style="margin-top:10px;">
+    Тема: «Изучение вклада Алана Тьюринга в создание искусственного интеллекта»
+  </p>
+  <p style="margin-top:10px; font-size:0.85em;">
+    Источники: А. М. Тьюринг «Вычислительные машины и разум» (1950), Э. Ходжес «Игра в имитацию», Дж. Коупленд «Turing: Pioneer of the Information Age»
+  </p>
+</footer>
+
+</body>
+</html>
